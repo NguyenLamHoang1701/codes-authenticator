@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Codes – 2FA Authenticator",
   "short_name": "Codes",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A private, offline authenticator. Your verification codes, encrypted on this device.",
   "minimum_chrome_version": "120",
   "icons": {

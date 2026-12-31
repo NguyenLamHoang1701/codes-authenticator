@@ -11,11 +11,12 @@ stored on your computer. There is no server, no account and no telemetry.
 | Microsoft Edge | Tested | `edge://extensions` |
 | Google Chrome | Tested, with Chrome for Testing 159 | `chrome://extensions` |
 | Opera | Tested, with Opera 142 | `opera://extensions` |
-| Vivaldi | Installs; the screens and side panel are not tested yet | `vivaldi://extensions` |
+| Vivaldi | Tested, with Vivaldi 8.3; use Codes 1.1.1 or newer | `vivaldi://extensions` |
 | Other Chromium browsers | May work, not tested; the side panel may be missing | `chrome://extensions` or similar |
 | Firefox, Safari | Not supported: they lack some of the Chromium features used here | |
 
-"Tested" means that all end-to-end tests passed on Windows, with the browser running hidden.
+"Tested" means that the end-to-end tests passed on Windows, with the browser running hidden. Vivaldi was
+tested in a visible window with adapted tests, which didn't cover its dialog for saving files.
 It needs a browser based on Chromium 120 or newer.
 
 ## Install
@@ -60,7 +61,7 @@ and keep the services' recovery codes. Changing the passphrase doesn't change ex
 | Key | PBKDF2-HMAC-SHA-256, 600,000 iterations, random 128-bit salt |
 | Permissions | `storage`, `alarms` (auto-lock) and `sidePanel` (keeping codes open). No access to websites, tabs, cookies or history |
 | On request | `clipboardWrite` and `offscreen`, only if you switch on clipboard clearing |
-| Network | Blocked by the extension's own content security policy (`connect-src 'none'`) |
+| Network | Blocked by the extension's own content security policy (`connect-src 'none'`), set in the manifest and again in the page, as Vivaldi doesn't fully apply the manifest's |
 | Dependencies | [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (Apache 2.0), unmodified in `src/vendor` |
 
 ### Limits you should know about
@@ -102,8 +103,8 @@ npm run icons                     renders assets/icons/icon.svg to PNG
 
 No packages to install; Node 22 or newer. The end-to-end tests use throwaway profiles and never touch
 yours. They use Brave by default. To test another Chromium browser, or if Brave isn't in the
-usual place, set `BRAVE_PATH` to the browser's executable. Vivaldi doesn't work with these tests, as it
-doesn't show pages while hidden.
+usual place, set `BRAVE_PATH` to the browser's executable. Vivaldi doesn't work with these tests as
+they are, because it doesn't show pages while hidden.
 
 | Folder | Contains |
 |---|---|
