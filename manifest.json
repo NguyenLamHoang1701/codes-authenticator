@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Codes – 2FA Authenticator",
+  "short_name": "Codes",
+  "version": "1.1.0",
+  "description": "A private, offline authenticator. Your verification codes, encrypted on this device.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Codes",
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+C" }
+    }
+  },
+  "side_panel": {
+    "default_path": "src/popup/index.html?panel"
+  },
+  "permissions": ["storage", "alarms", "sidePanel"],
+  "optional_permissions": ["clipboardWrite", "offscreen"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
