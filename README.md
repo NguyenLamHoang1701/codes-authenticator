@@ -9,10 +9,13 @@ stored on your computer. There is no server, no account and no telemetry.
 |---|---|---|
 | Brave | Tested | `brave://extensions` |
 | Microsoft Edge | Tested | `edge://extensions` |
-| Google Chrome | Should work, not tested yet | `chrome://extensions` |
-| Vivaldi, Opera and other Chromium browsers | May work, not tested; the side panel may be missing | `chrome://extensions` or similar |
+| Google Chrome | Tested, with Chrome for Testing 159 | `chrome://extensions` |
+| Opera | Tested, with Opera 142 | `opera://extensions` |
+| Vivaldi | Installs; the screens and side panel are not tested yet | `vivaldi://extensions` |
+| Other Chromium browsers | May work, not tested; the side panel may be missing | `chrome://extensions` or similar |
 | Firefox, Safari | Not supported: they lack some of the Chromium features used here | |
 
+"Tested" means that all end-to-end tests passed on Windows, with the browser running hidden.
 It needs a browser based on Chromium 120 or newer.
 
 ## Install
@@ -99,7 +102,8 @@ npm run icons                     renders assets/icons/icon.svg to PNG
 
 No packages to install; Node 22 or newer. The end-to-end tests use throwaway profiles and never touch
 yours. They use Brave by default. To test another Chromium browser, or if Brave isn't in the
-usual place, set `BRAVE_PATH` to the browser's executable.
+usual place, set `BRAVE_PATH` to the browser's executable. Vivaldi doesn't work with these tests, as it
+doesn't show pages while hidden.
 
 | Folder | Contains |
 |---|---|
